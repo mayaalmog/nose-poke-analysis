@@ -28,22 +28,22 @@ Python pipeline for extracting analog nose-poke events from 24-hour LabVIEW / NI
 ## Generated Figures
 
 ### 1. Cumulative Nose Pokes Over Time
-![Cumulative Nose Pokes Over Time](m2_081226141800_graph1_cumulative_pokes.png)
+![Cumulative Nose Pokes Over Time](System_Test_Run_graph1_cumulative_pokes.png)
 
 ### 2. Average Poke Rate in 100-Second Windows (Start, Middle, End)
-![Average Nose-Poke Rate in 100-Second Windows](m2_081226141800_graph2_window_poke_rate.png)
+![Average Nose-Poke Rate in 100-Second Windows](System_Test_Run_graph2_window_poke_rate.png)
 
 ### 3. Average Poke Rate: First, Middle & Last Hour
-![Average Nose-Poke Rate: First, Middle & Last Hour](m2_081226141800_graph3_hourly_window_poke_rate.png)
+![Average Nose-Poke Rate: First, Middle & Last Hour](System_Test_Run_graph3_hourly_window_poke_rate.png)
 
 ### 4. Average Poke Rate: First, Middle & Last 2 Hours
-![Average Nose-Poke Rate: First, Middle & Last 2 Hours](m2_081226141800_graph4_two_hour_window_poke_rate.png)
+![Average Nose-Poke Rate: First, Middle & Last 2 Hours](System_Test_Run_graph4_two_hour_window_poke_rate.png)
 
 ### 5. Nose Pokes Per Individual Hour (`0–1` to `20–21`)
-![Nose Pokes Per Individual Hour](m2_081226141800_graph5_hourly_bins.png)
+![Nose Pokes Per Individual Hour](System_Test_Run_graph5_hourly_bins.png)
 
 ### 6. Comparison Across Recording Thirds
-![Nose-Poke Comparison by Recording Thirds](m2_081226141800_graph6_thirds_comparison.png)
+![Nose-Poke Comparison by Recording Thirds](System_Test_Run_graph6_thirds_comparison.png)
 
 ---
 
