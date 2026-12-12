@@ -4,7 +4,7 @@ Python pipeline for extracting analog nose-poke events from 24-hour LabVIEW / NI
 
 ---
 
-## Recording Summary — `m2_081226141800.DAT`
+## Recording Summary — `System_Test_Run`
 
 | Parameter / Metric | Value |
 | --- | --- |
@@ -21,7 +21,7 @@ Python pipeline for extracting analog nose-poke events from 24-hour LabVIEW / NI
 | First / Middle / Last 2 hours | `17.5` (`35` total) / `0.0` / `0.0` pokes per hour |
 | First / Middle / Last Third (`6.73 h` each) | `5.20` (`35` pokes, `100%`) / `0.00` / `0.00` pokes per hour |
 
-> **Note on this recording:** All 35 detected events occur within the first `1.21` hours (`1` poke at `5.74 s` and a rapid `34`-pulse burst at `4,351.1–4,358.7 s`, ~`5.4 Hz`), with `0` beam-breaks detected during the remaining ~`19` hours. Extracted event timestamps and durations are available in [`m2_081226141800_pokes.csv`](m2_081226141800_pokes.csv).
+> **Note on this recording:** All 35 detected events occur within the first `1.21` hours (`1` poke at `5.74 s` and a rapid `34`-pulse burst at `4,351.1–4,358.7 s`, ~`5.4 Hz`), with `0` beam-breaks detected during the remaining ~`19` hours. Extracted event timestamps and durations are available in [`System_Test_Run_pokes.csv`](System_Test_Run_pokes.csv).
 
 ---
 
@@ -65,5 +65,6 @@ python analyze_pokes.py path/to/recording.DAT
 - `--min-duration-ms <MS>`: Minimum pulse duration in milliseconds to filter single-sample ADC glitches (default: `5.0` ms).
 - `--min-inter-poke-ms <MS>`: Optional debounce interval in ms to merge rapid bursts into a single poke bout (default: `0.0` ms).
 - `--window-sec <SEC>`: Short window duration for Graph 2 (default: `100.0` s).
+- `--label <NAME>`: Optional custom label used for output filenames and plot titles (default: input filename).
 
 *(Raw `.DAT` files are excluded from version control via `.gitignore` due to file size.)*

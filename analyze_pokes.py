@@ -807,6 +807,12 @@ def main() -> None:
         default=100.0,
         help="Window length in seconds for Graph 2 (default: 100.0 s).",
     )
+    parser.add_argument(
+        "--label",
+        type=str,
+        default=None,
+        help="Optional custom label for output filenames and plot titles (defaults to input filename).",
+    )
     args = parser.parse_args()
 
     out_dir = args.out_dir or args.input_file.parent
@@ -819,6 +825,8 @@ def main() -> None:
         min_duration_ms=args.min_duration_ms,
         min_inter_poke_ms=args.min_inter_poke_ms,
     )
+    if args.label:
+        meta.source_name = args.label
 
     print("\n=== Recording Summary ===")
     print(f"Source file      : {meta.source_name}")
