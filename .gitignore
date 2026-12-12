@@ -1,0 +1,11 @@
+# Raw lab recordings (exceed GitHub 100 MB limit)
+*.DAT
+*.dat
+*.zip
+
+# Python virtual environment & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
