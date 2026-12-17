@@ -1089,7 +1089,7 @@ def plot_inner_thirds_total(
     ax.legend(loc="upper right", frameon=True)
 
     fig.tight_layout()
-    fig.savefig(output_path, dpi=150)
+    fig.savefig(output_path, dpi=150, bbox_inches="tight", pad_inches=0.2)
     plt.close(fig)
 
 
@@ -1111,7 +1111,7 @@ def plot_inner_thirds_hourly_rate(
     ]
 
     plt.rcParams.update({"font.size": 11})
-    fig, ax = plt.subplots(figsize=(9, 5.5), dpi=150)
+    fig, ax = plt.subplots(figsize=(9.6, 5.6), dpi=150)
 
     colors = ["#2c7fb8", "#7fcdbb", "#c7e9b4"]
     bars = ax.bar(
@@ -1174,7 +1174,7 @@ def plot_inner_thirds_hourly_rate(
     ax.legend(loc="upper right", frameon=True)
 
     fig.tight_layout()
-    fig.savefig(output_path, dpi=150)
+    fig.savefig(output_path, dpi=150, bbox_inches="tight", pad_inches=0.2)
     plt.close(fig)
 
 

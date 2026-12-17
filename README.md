@@ -4,6 +4,51 @@ Python pipelines for extracting analog nose-poke events from 24-hour LabVIEW / N
 
 ---
 
+## Experiment 3 — `two mice over night without odor` (Dual-Sensor: Inner & Outer)
+
+Full report: [`two_mice_over_night_without_odor/REPORT.md`](two_mice_over_night_without_odor/REPORT.md) | Script: [`analyze_dual_sensor.py`](analyze_dual_sensor.py)
+
+| Parameter / Metric | Value |
+| --- | --- |
+| Format / Sampling rate | 2-channel sample-interleaved `>f8` at `1000.0 Hz` (`88,594,700` frames/ch) |
+| Recording duration | **`24.61 hours`** (`88,594.7 s`, started `17:39`) |
+| Artificial Light/Dark cycle | **Day / Light (`22:00–10:00`)**: `12.00 h` \| **Night / Dark (`10:00–22:00`)**: `12.61 h` |
+| Inner sensor (Ch 0) | Baseline `4.375 V` \| Hysteresis `[4.525, 4.625] V` \| **`2,071` pokes** |
+| Outer sensor (Ch 1) | Baseline `4.287 V` \| Hysteresis `[4.437, 4.537] V` \| **`201` dual-sensor pokes (`9.7%`)** (`1` outer artifact rejected) |
+| First / Last poke (Inner) | `4.93 s` (`274 ms`, `4.844 V`) \| `88,540.36 s` / `24.59 h` (`2,590 ms`, `4.854 V`) |
+| Inner Thirds (1st / 2nd / 3rd) | `1,589` (`193.7/h`, `76.7%`) \| `191` (`23.3/h`, `9.2%`) \| `291` (`35.5/h`, `14.1%`) |
+| Inner Dark vs. Light Phase | Dark: `1,388` (`110.1/h`, `67.0%`) \| Light: `683` (`56.9/h`, `33.0%`) |
+
+**Extracted CSV tables:**
+- [`two_mice_over_night_without_odor_inner_pokes.csv`](two_mice_over_night_without_odor/two_mice_over_night_without_odor_inner_pokes.csv)
+- [`two_mice_over_night_without_odor_both_sensors_pokes.csv`](two_mice_over_night_without_odor/two_mice_over_night_without_odor_both_sensors_pokes.csv)
+
+### Graph 1 — Cumulative Nose Pokes Over Time (Inner Sensor)
+![Cumulative Nose Pokes Over Time (Inner Sensor)](two_mice_over_night_without_odor/two_mice_over_night_without_odor_graph1_cumulative_inner.png)
+
+### Graph 2 — Cumulative Nose Pokes Over Time (Inner + Outer Sensors Combined)
+![Cumulative Nose Pokes Over Time (Inner + Outer Sensors Combined)](two_mice_over_night_without_odor/two_mice_over_night_without_odor_graph2_cumulative_both_sensors.png)
+
+### Graph 3 — Number of Nose Pokes Per Individual Hour (`0–1` to `24–25*`) (Inner Sensor)
+![Number of Nose Pokes Per Individual Hour (Inner Sensor)](two_mice_over_night_without_odor/two_mice_over_night_without_odor_graph3_inner_hourly_bins.png)
+
+### Graph 4 — Comparison of Total Nose Pokes by Recording Thirds (Inner Sensor)
+![Comparison of Total Nose Pokes by Recording Thirds (Inner Sensor)](two_mice_over_night_without_odor/two_mice_over_night_without_odor_graph4_inner_thirds_total.png)
+
+### Graph 5 — Average Hourly Nose-Poke Frequency by Recording Thirds (Inner Sensor)
+![Average Hourly Nose-Poke Frequency by Recording Thirds (Inner Sensor)](two_mice_over_night_without_odor/two_mice_over_night_without_odor_graph5_inner_thirds_hourly_rate.png)
+
+### Graph 6 — Dark Phase (`10:00–22:00`) vs. Light Phase (`22:00–10:00`) (Inner Sensor)
+![Dark vs. Light Phase Comparison (Inner Sensor)](two_mice_over_night_without_odor/two_mice_over_night_without_odor_graph6_inner_light_vs_dark.png)
+
+### Graph 7 — Comparison of Total Nose Pokes: Inner Sensor vs. Inner + Outer Sensors Combined
+![Total Pokes: Inner Sensor vs. Inner + Outer](two_mice_over_night_without_odor/two_mice_over_night_without_odor_graph7_total_inner_vs_both.png)
+
+### Graph 8 — Cumulative Curves Comparison: Inner Sensor vs. Inner + Outer Sensors Combined
+![Cumulative Pokes: Inner vs. Inner + Outer](two_mice_over_night_without_odor/two_mice_over_night_without_odor_graph8_cumulative_inner_vs_both.png)
+
+---
+
 ## Experiment 2 — `two mice over night with odor` (Dual-Sensor: Inner & Outer)
 
 Full report: [`two_mice_over_night_with_odor/REPORT.md`](two_mice_over_night_with_odor/REPORT.md) | Script: [`analyze_dual_sensor.py`](analyze_dual_sensor.py)
