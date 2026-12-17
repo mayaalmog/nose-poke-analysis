@@ -6,7 +6,7 @@ Python pipelines for extracting analog nose-poke events from 24-hour LabVIEW / N
 
 ## Experiment 2 — `two mice over night with odor` (Dual-Sensor: Inner & Outer)
 
-Full report: [`two_mice_over_night/REPORT.md`](two_mice_over_night/REPORT.md) | Script: [`analyze_dual_sensor.py`](analyze_dual_sensor.py)
+Full report: [`two_mice_over_night_with_odor/REPORT.md`](two_mice_over_night_with_odor/REPORT.md) | Script: [`analyze_dual_sensor.py`](analyze_dual_sensor.py)
 
 | Parameter / Metric | Value |
 | --- | --- |
@@ -20,35 +20,35 @@ Full report: [`two_mice_over_night/REPORT.md`](two_mice_over_night/REPORT.md) | 
 | Inner Dark vs. Light Phase | Dark: `627` (`50.2/h`) \| Light: `800` (`66.7/h`) |
 
 **Extracted CSV tables:**
-- [`two_mice_over_night_with_odor_inner_pokes.csv`](two_mice_over_night/two_mice_over_night_with_odor_inner_pokes.csv)
-- [`two_mice_over_night_with_odor_both_sensors_pokes.csv`](two_mice_over_night/two_mice_over_night_with_odor_both_sensors_pokes.csv)
+- [`two_mice_over_night_with_odor_inner_pokes.csv`](two_mice_over_night_with_odor/two_mice_over_night_with_odor_inner_pokes.csv)
+- [`two_mice_over_night_with_odor_both_sensors_pokes.csv`](two_mice_over_night_with_odor/two_mice_over_night_with_odor_both_sensors_pokes.csv)
 
 ### Graph 1 — Cumulative Nose Pokes Over Time (Inner Sensor)
-![Cumulative Nose Pokes Over Time (Inner Sensor)](two_mice_over_night/two_mice_over_night_with_odor_graph1_cumulative_inner.png)
+![Cumulative Nose Pokes Over Time (Inner Sensor)](two_mice_over_night_with_odor/two_mice_over_night_with_odor_graph1_cumulative_inner.png)
 
 ### Graph 2 — Cumulative Nose Pokes Over Time (Inner + Outer Sensors Combined)
-![Cumulative Nose Pokes Over Time (Inner + Outer Sensors Combined)](two_mice_over_night/two_mice_over_night_with_odor_graph2_cumulative_both_sensors.png)
+![Cumulative Nose Pokes Over Time (Inner + Outer Sensors Combined)](two_mice_over_night_with_odor/two_mice_over_night_with_odor_graph2_cumulative_both_sensors.png)
 
 ### Graph 3 — Number of Nose Pokes Per Individual Hour (`0–1` to `24–25*`) (Inner Sensor)
-![Number of Nose Pokes Per Individual Hour (Inner Sensor)](two_mice_over_night/two_mice_over_night_with_odor_graph3_inner_hourly_bins.png)
+![Number of Nose Pokes Per Individual Hour (Inner Sensor)](two_mice_over_night_with_odor/two_mice_over_night_with_odor_graph3_inner_hourly_bins.png)
 
 ### Graph 4 — Comparison of Total Nose Pokes by Recording Thirds (Inner Sensor)
-![Comparison of Total Nose Pokes by Recording Thirds (Inner Sensor)](two_mice_over_night/two_mice_over_night_with_odor_graph4_inner_thirds_total.png)
+![Comparison of Total Nose Pokes by Recording Thirds (Inner Sensor)](two_mice_over_night_with_odor/two_mice_over_night_with_odor_graph4_inner_thirds_total.png)
 
 ### Graph 5 — Average Hourly Nose-Poke Frequency by Recording Thirds (Inner Sensor)
-![Average Hourly Nose-Poke Frequency by Recording Thirds (Inner Sensor)](two_mice_over_night/two_mice_over_night_with_odor_graph5_inner_thirds_hourly_rate.png)
+![Average Hourly Nose-Poke Frequency by Recording Thirds (Inner Sensor)](two_mice_over_night_with_odor/two_mice_over_night_with_odor_graph5_inner_thirds_hourly_rate.png)
 
 ### Graph 6 — Dark Phase (`10:00–22:00`) vs. Light Phase (`22:00–10:00`) (Inner Sensor)
-![Dark vs. Light Phase Comparison (Inner Sensor)](two_mice_over_night/two_mice_over_night_with_odor_graph6_inner_light_vs_dark.png)
+![Dark vs. Light Phase Comparison (Inner Sensor)](two_mice_over_night_with_odor/two_mice_over_night_with_odor_graph6_inner_light_vs_dark.png)
 
 ### Graph 7 — Comparison of Total Nose Pokes: Inner Sensor vs. Inner + Outer Sensors Combined
-![Total Pokes: Inner Sensor vs. Inner + Outer](two_mice_over_night/two_mice_over_night_with_odor_graph7_total_inner_vs_both.png)
+![Total Pokes: Inner Sensor vs. Inner + Outer](two_mice_over_night_with_odor/two_mice_over_night_with_odor_graph7_total_inner_vs_both.png)
 
 ### Graph 8 — Cumulative Curves Comparison: Inner Sensor vs. Inner + Outer Sensors Combined
-![Cumulative Pokes: Inner vs. Inner + Outer](two_mice_over_night/two_mice_over_night_with_odor_graph8_cumulative_inner_vs_both.png)
+![Cumulative Pokes: Inner vs. Inner + Outer](two_mice_over_night_with_odor/two_mice_over_night_with_odor_graph8_cumulative_inner_vs_both.png)
 
 ### Raw Signal QC Verification (9.0 h Surge, 60-second zoom-in)
-![Raw Signal Zoom-In During 9.0 h Surge](two_mice_over_night/two_mice_over_night_with_odor_raw_trace_9h_surge.png)
+![Raw Signal Zoom-In During 9.0 h Surge](two_mice_over_night_with_odor/two_mice_over_night_with_odor_raw_trace_9h_surge.png)
 
 ---
 
