@@ -1,49 +1,93 @@
-# Mouse Nose-Poke Analysis (`.DAT` Olfactory Behavior Recording)
+# Mouse Nose-Poke Analysis (`.DAT` Olfactory Behavior Recordings)
 
-Python pipeline for extracting analog nose-poke events from 24-hour LabVIEW / NI-DAQ `.DAT` recordings (olfactory hole-poke paradigm, LEC / Alzheimer's research), exporting detected events to CSV, and generating temporal analysis figures.
+Python pipelines for extracting analog nose-poke events from 24-hour LabVIEW / NI-DAQ `.DAT` recordings (olfactory hole-poke paradigm, LEC / Alzheimer's research), exporting detected events to CSV, and generating temporal & circadian analysis figures.
 
 ---
 
-## Recording Summary — `System_Test_Run`
+## Experiment 2 — `two mice over night with odor` (Dual-Sensor: Inner & Outer)
+
+Full report: [`two_mice_over_night/REPORT.md`](two_mice_over_night/REPORT.md) | Script: [`analyze_dual_sensor.py`](analyze_dual_sensor.py)
 
 | Parameter / Metric | Value |
 | --- | --- |
-| Binary format | 12-byte big-endian `float32` header (`>3f`: `1000.0 Hz`, chunk `100.0`, ch/param `6.0`) + big-endian `float64` (`>f8`) voltage trace |
-| Sampling rate | `1000.0 Hz` |
-| Total samples / duration | `72,679,500` samples (`72,679.5 s` ≈ `20.19 hours`) |
-| Baseline voltage (median) | `4.4211 V` (ADC step ≈ `0.0051 V`) |
-| Detection threshold | `4.5711 V` (`baseline + 0.15 V`, minimum pulse duration `5 ms`) |
-| **Total cumulative pokes** | **35** |
-| First poke | `5.74 s` (`0.0016 h`), duration `430 ms`, peak `4.885 V` |
-| Last poke | `4,358.61 s` (`1.2107 h`), duration `70 ms`, peak `4.859 V` |
+| Format / Sampling rate | 2-channel sample-interleaved `>f8` at `1000.0 Hz` (`88,132,100` frames/ch) |
+| Recording duration | **`24.48 hours`** (`88,132.1 s`, started `17:07`) |
+| Artificial Light/Dark cycle | **Day / Light (`22:00–10:00`)**: `12.00 h` \| **Night / Dark (`10:00–22:00`)**: `12.48 h` |
+| Inner sensor (Ch 0) | Baseline `4.391 V` \| Hysteresis `[4.541, 4.641] V` \| **`1,427` pokes** |
+| Outer sensor (Ch 1) | Baseline `4.267 V` \| Hysteresis `[4.417, 4.517] V` \| **`114` dual-sensor pokes (`8.0%`)** |
+| First / Last poke (Inner) | `200.18 s` (`147 ms`, `4.829 V`) \| `87,982.59 s` / `24.44 h` (`20 ms`, `4.752 V`) |
+| Inner Thirds (1st / 2nd / 3rd) | `480` (`58.8/h`) \| `392` (`48.0/h`) \| `555` (`68.0/h`) |
+| Inner Dark vs. Light Phase | Dark: `627` (`50.2/h`) \| Light: `800` (`66.7/h`) |
+
+**Extracted CSV tables:**
+- [`two_mice_over_night_with_odor_inner_pokes.csv`](two_mice_over_night/two_mice_over_night_with_odor_inner_pokes.csv)
+- [`two_mice_over_night_with_odor_both_sensors_pokes.csv`](two_mice_over_night/two_mice_over_night_with_odor_both_sensors_pokes.csv)
+
+### Graph 1 — Cumulative Nose Pokes Over Time (Inner Sensor)
+![Cumulative Nose Pokes Over Time (Inner Sensor)](two_mice_over_night/two_mice_over_night_with_odor_graph1_cumulative_inner.png)
+
+### Graph 2 — Cumulative Nose Pokes Over Time (Inner + Outer Sensors Combined)
+![Cumulative Nose Pokes Over Time (Inner + Outer Sensors Combined)](two_mice_over_night/two_mice_over_night_with_odor_graph2_cumulative_both_sensors.png)
+
+### Graph 3 — Number of Nose Pokes Per Individual Hour (`0–1` to `24–25*`) (Inner Sensor)
+![Number of Nose Pokes Per Individual Hour (Inner Sensor)](two_mice_over_night/two_mice_over_night_with_odor_graph3_inner_hourly_bins.png)
+
+### Graph 4 — Comparison of Total Nose Pokes by Recording Thirds (Inner Sensor)
+![Comparison of Total Nose Pokes by Recording Thirds (Inner Sensor)](two_mice_over_night/two_mice_over_night_with_odor_graph4_inner_thirds_total.png)
+
+### Graph 5 — Average Hourly Nose-Poke Frequency by Recording Thirds (Inner Sensor)
+![Average Hourly Nose-Poke Frequency by Recording Thirds (Inner Sensor)](two_mice_over_night/two_mice_over_night_with_odor_graph5_inner_thirds_hourly_rate.png)
+
+### Graph 6 — Dark Phase (`10:00–22:00`) vs. Light Phase (`22:00–10:00`) (Inner Sensor)
+![Dark vs. Light Phase Comparison (Inner Sensor)](two_mice_over_night/two_mice_over_night_with_odor_graph6_inner_light_vs_dark.png)
+
+### Graph 7 — Comparison of Total Nose Pokes: Inner Sensor vs. Inner + Outer Sensors Combined
+![Total Pokes: Inner Sensor vs. Inner + Outer](two_mice_over_night/two_mice_over_night_with_odor_graph7_total_inner_vs_both.png)
+
+### Graph 8 — Cumulative Curves Comparison: Inner Sensor vs. Inner + Outer Sensors Combined
+![Cumulative Pokes: Inner vs. Inner + Outer](two_mice_over_night/two_mice_over_night_with_odor_graph8_cumulative_inner_vs_both.png)
+
+### Raw Signal QC Verification (9.0 h Surge, 60-second zoom-in)
+![Raw Signal Zoom-In During 9.0 h Surge](two_mice_over_night/two_mice_over_night_with_odor_raw_trace_9h_surge.png)
+
+---
+
+## Experiment 1 — `System_Test_Run` (Single-Channel Recording)
+
+Script: [`analyze_pokes.py`](analyze_pokes.py) | CSV: [`System_Test_Run_pokes.csv`](System_Test_Run_pokes.csv)
+
+| Parameter / Metric | Value |
+| --- | --- |
+| Sampling rate / duration | `1000.0 Hz`, `72,679,500` samples (`72,679.5 s` ≈ `20.19 hours`) |
+| Baseline / Threshold | `4.4211 V` / `4.5711 V` (`baseline + 0.15 V`, min duration `5 ms`) |
+| **Total cumulative pokes** | **35** (`1` poke at `5.74 s`, `34`-pulse burst at `4,351.1–4,358.7 s`) |
 | First / Middle / Last 100 s | `1` / `0` / `0` pokes per 100 s |
 | First / Middle / Last 1 hour | `1` / `0` / `0` pokes per hour |
 | First / Middle / Last 2 hours | `17.5` (`35` total) / `0.0` / `0.0` pokes per hour |
 | First / Middle / Last Third (`6.73 h` each) | `5.20` (`35` pokes, `100%`) / `0.00` / `0.00` pokes per hour |
 
-> **Note on this recording:** All 35 detected events occur within the first `1.21` hours (`1` poke at `5.74 s` and a rapid `34`-pulse burst at `4,351.1–4,358.7 s`, ~`5.4 Hz`), with `0` beam-breaks detected during the remaining ~`19` hours. Extracted event timestamps and durations are available in [`System_Test_Run_pokes.csv`](System_Test_Run_pokes.csv).
+<details>
+<summary>Show <code>System_Test_Run</code> Figures (6 plots)</summary>
 
----
-
-## Generated Figures
-
-### 1. Cumulative Nose Pokes Over Time
+#### 1. Cumulative Nose Pokes Over Time
 ![Cumulative Nose Pokes Over Time](System_Test_Run_graph1_cumulative_pokes.png)
 
-### 2. Average Poke Rate in 100-Second Windows (Start, Middle, End)
+#### 2. Average Poke Rate in 100-Second Windows
 ![Average Nose-Poke Rate in 100-Second Windows](System_Test_Run_graph2_window_poke_rate.png)
 
-### 3. Average Poke Rate: First, Middle & Last Hour
+#### 3. Average Poke Rate: First, Middle & Last Hour
 ![Average Nose-Poke Rate: First, Middle & Last Hour](System_Test_Run_graph3_hourly_window_poke_rate.png)
 
-### 4. Average Poke Rate: First, Middle & Last 2 Hours
+#### 4. Average Poke Rate: First, Middle & Last 2 Hours
 ![Average Nose-Poke Rate: First, Middle & Last 2 Hours](System_Test_Run_graph4_two_hour_window_poke_rate.png)
 
-### 5. Nose Pokes Per Individual Hour (`0–1` to `20–21`)
+#### 5. Nose Pokes Per Individual Hour
 ![Nose Pokes Per Individual Hour](System_Test_Run_graph5_hourly_bins.png)
 
-### 6. Comparison Across Recording Thirds
+#### 6. Comparison Across Recording Thirds
 ![Nose-Poke Comparison by Recording Thirds](System_Test_Run_graph6_thirds_comparison.png)
+
+</details>
 
 ---
 
@@ -54,17 +98,14 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Run on any raw `.DAT` file or `.zip` archive containing a `.DAT` file:
+Run on a **2-channel** (Inner + Outer sensor) `.DAT` or `.zip` recording:
 ```bash
-python analyze_pokes.py path/to/recording.DAT
+python analyze_dual_sensor.py path/to/recording.DAT --label "two mice over night with odor" --light-on 22:00 --light-off 10:00
 ```
 
-### Optional CLI Arguments
-- `--out-dir <DIR>`: Output folder for CSV and PNGs (default: same folder as input file).
-- `--threshold-offset <V>`: Voltage rise above median baseline required to detect a poke (default: `0.15` V).
-- `--min-duration-ms <MS>`: Minimum pulse duration in milliseconds to filter single-sample ADC glitches (default: `5.0` ms).
-- `--min-inter-poke-ms <MS>`: Optional debounce interval in ms to merge rapid bursts into a single poke bout (default: `0.0` ms).
-- `--window-sec <SEC>`: Short window duration for Graph 2 (default: `100.0` s).
-- `--label <NAME>`: Optional custom label used for output filenames and plot titles (default: input filename).
+Run on a **1-channel** `.DAT` or `.zip` recording:
+```bash
+python analyze_pokes.py path/to/recording.DAT --label System_Test_Run
+```
 
-*(Raw `.DAT` files are excluded from version control via `.gitignore` due to file size.)*
+*(Raw `.DAT` and `.zip` files are excluded from version control via `.gitignore` due to file size.)*
