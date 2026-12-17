@@ -52,9 +52,9 @@ Full report: [`two_mice_over_night/REPORT.md`](two_mice_over_night/REPORT.md) | 
 
 ---
 
-## Experiment 1 — `System_Test_Run` (Single-Channel Recording)
+## Experiment 1 — Pilot Run (`System_Test_Run`, Single-Channel Recording)
 
-Script: [`analyze_pokes.py`](analyze_pokes.py) | CSV: [`System_Test_Run_pokes.csv`](System_Test_Run_pokes.csv)
+Full report: [`pilot_run/REPORT.md`](pilot_run/REPORT.md) | Script: [`analyze_pokes.py`](analyze_pokes.py) | CSV: [`pilot_run/System_Test_Run_pokes.csv`](pilot_run/System_Test_Run_pokes.csv)
 
 | Parameter / Metric | Value |
 | --- | --- |
@@ -67,25 +67,25 @@ Script: [`analyze_pokes.py`](analyze_pokes.py) | CSV: [`System_Test_Run_pokes.cs
 | First / Middle / Last Third (`6.73 h` each) | `5.20` (`35` pokes, `100%`) / `0.00` / `0.00` pokes per hour |
 
 <details>
-<summary>Show <code>System_Test_Run</code> Figures (6 plots)</summary>
+<summary>Show <code>pilot_run</code> (<code>System_Test_Run</code>) Figures (6 plots)</summary>
 
 #### 1. Cumulative Nose Pokes Over Time
-![Cumulative Nose Pokes Over Time](System_Test_Run_graph1_cumulative_pokes.png)
+![Cumulative Nose Pokes Over Time](pilot_run/System_Test_Run_graph1_cumulative_pokes.png)
 
 #### 2. Average Poke Rate in 100-Second Windows
-![Average Nose-Poke Rate in 100-Second Windows](System_Test_Run_graph2_window_poke_rate.png)
+![Average Nose-Poke Rate in 100-Second Windows](pilot_run/System_Test_Run_graph2_window_poke_rate.png)
 
 #### 3. Average Poke Rate: First, Middle & Last Hour
-![Average Nose-Poke Rate: First, Middle & Last Hour](System_Test_Run_graph3_hourly_window_poke_rate.png)
+![Average Nose-Poke Rate: First, Middle & Last Hour](pilot_run/System_Test_Run_graph3_hourly_window_poke_rate.png)
 
 #### 4. Average Poke Rate: First, Middle & Last 2 Hours
-![Average Nose-Poke Rate: First, Middle & Last 2 Hours](System_Test_Run_graph4_two_hour_window_poke_rate.png)
+![Average Nose-Poke Rate: First, Middle & Last 2 Hours](pilot_run/System_Test_Run_graph4_two_hour_window_poke_rate.png)
 
 #### 5. Nose Pokes Per Individual Hour
-![Nose Pokes Per Individual Hour](System_Test_Run_graph5_hourly_bins.png)
+![Nose Pokes Per Individual Hour](pilot_run/System_Test_Run_graph5_hourly_bins.png)
 
 #### 6. Comparison Across Recording Thirds
-![Nose-Poke Comparison by Recording Thirds](System_Test_Run_graph6_thirds_comparison.png)
+![Nose-Poke Comparison by Recording Thirds](pilot_run/System_Test_Run_graph6_thirds_comparison.png)
 
 </details>
 
