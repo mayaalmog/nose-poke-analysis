@@ -4,6 +4,23 @@ Python pipelines for extracting analog nose-poke events from 24-hour LabVIEW / N
 
 ---
 
+## Comparison — With Odor vs. Without Odor (Inner Sensor Only)
+
+Full comparison report: [`comparison_with_and_without_odor/REPORT.md`](comparison_with_and_without_odor/REPORT.md) | Script: [`compare_odor_vs_no_odor.py`](compare_odor_vs_no_odor.py)
+
+| Condition | Duration | Total Pokes (Inner) | Mean Rate | Start Time |
+| --- | --- | --- | --- | --- |
+| **With Odor** | `24.48 h` | **1,427** | `58.3 pokes/h` | `17:07` |
+| **Without Odor** | `24.61 h` | **2,071** | `84.2 pokes/h` | `17:39` |
+
+### Cumulative Nose Pokes: With Odor vs. Without Odor (Clock-Aligned with Day/Night Cycle)
+![Cumulative Nose Pokes (Inner Sensor): With Odor vs. Without Odor](comparison_with_and_without_odor/comparison_graph1_cumulative_with_vs_without_odor.png)
+
+### Total Cumulative Nose Pokes: With Odor vs. Without Odor
+![Total Cumulative Nose Pokes (Inner Sensor): With Odor vs. Without Odor](comparison_with_and_without_odor/comparison_graph2_total_pokes_bar_with_vs_without_odor.png)
+
+---
+
 ## Experiment 3 — `two mice over night without odor` (Dual-Sensor: Inner & Outer)
 
 Full report: [`two_mice_over_night_without_odor/REPORT.md`](two_mice_over_night_without_odor/REPORT.md) | Script: [`analyze_dual_sensor.py`](analyze_dual_sensor.py)
